@@ -1,6 +1,6 @@
 baseURL: https://example.org/
 languageCode: en-us
-title: Michelle's World
+title: Michelle (Jingman) Wang
 theme: PaperMod
 
 enableInlineShortcodes: true
@@ -36,14 +36,22 @@ languages:
         profileMode:
             enabled: true
             title: Michelle (Jingman) Wang
-            subtitle: "So you've stumbled upon me, again..."
+            subtitle: "<b>Software Engineer at Ruvos</b>, building public-health genomics software and AI assistants for disease simulation. M.S. + B.S. in Computer Science, Johns Hopkins."
+            highlights:
+                - value: "AWS Blog"
+                  text: "Co-author of a featured post on simulating disease spread in airports"
+                  url: "https://aws.amazon.com/blogs/physical-ai/modeling-infectious-disease-propagation-in-airports-using-spatial-simulations-on-aws/"
+                - value: "80%"
+                  text: "faster simulation setup, with MCP tools I built for an AI assistant"
+                  url: "projects/#ruvos"
+                - value: "3.92 GPA"
+                  text: "Combined M.S. + B.S. in Computer Science at Johns Hopkins"
+                  url: "resume"
             # imageUrl: "Avatar.png"
             imageUrl: "my-selfie.png"
             imageTitle: Selfie
             imageWidth: 150
             imageHeight: 150
-            thoughtCloudText: "Check out my startup - Goosecart"
-            thoughtCloudLink: "https://www.goose-cart.com"
             buttons:
                 - name: About
                   url: about
@@ -83,7 +91,8 @@ outputs:
 
 params:
     env: production # to enable google analytics, opengraph, twitter-cards and schema.
-    title: Michelle
+    title: Michelle (Jingman) Wang
+    description: "Michelle (Jingman) Wang: software engineer at Ruvos working on backend systems, cloud infrastructure and LLM tooling. M.S. + B.S. in Computer Science from Johns Hopkins."
     # author: Michelle
 
     defaultTheme: dark # defaultTheme: light or dark
@@ -109,14 +118,10 @@ params:
     comments: true
 
     socialIcons:
-        - name: instagram
-          url: "https://www.instagram.com/michelle_wjm/"
         - name: github
           url: "https://github.com/michellewww"
         - name: linkedin
           url: "https://www.linkedin.com/in/jingmanwang367/"
-        - name: email
-          url: "mailto:michellewangjm@gmail.com"
 
     assets:
         favicon: "my-selfie.png"
@@ -126,7 +131,7 @@ params:
         safari_pinned_tab: "my-selfie.png"
 
     label:
-        text: "Michelle's World"
+        text: "Michelle Wang"
 
     fuseOpts:
         isCaseSensitive: false

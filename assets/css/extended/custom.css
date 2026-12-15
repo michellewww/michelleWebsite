@@ -1,0 +1,383 @@
+/* Site-wide custom styles. PaperMod bundles every file in assets/css/extended.
+   Colours use the theme's variables so light and dark mode both work. */
+
+:root {
+    --accent: #c2410c;
+    --accent-soft: rgba(194, 65, 12, 0.1);
+}
+
+.dark {
+    --accent: #ff9f5a;
+    --accent-soft: rgba(255, 159, 90, 0.12);
+}
+
+/* ---------- Skill chips (About, Experience, Research) ---------- */
+
+.skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 8px 0;
+}
+
+.skills span {
+    background: var(--code-bg);
+    color: var(--primary);
+    border: 1px solid var(--border);
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 13px;
+    line-height: 1.6;
+    white-space: nowrap;
+}
+
+.skill-group {
+    margin: 0 0 14px;
+}
+
+.skill-group strong {
+    display: block;
+    font-size: 14px;
+    color: var(--secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+/* ---------- Section jump bar ---------- */
+
+.section-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin: 0 0 20px;
+}
+
+.post-content .section-nav a {
+    padding: 4px 14px;
+    border: 1px solid var(--tertiary);
+    border-radius: 999px;
+    color: var(--primary);
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: none;
+}
+
+.post-content .section-nav a:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.card-hint {
+    color: var(--secondary);
+    font-size: 14px;
+    text-align: center;
+    margin-bottom: 0;
+}
+
+/* ---------- Timeline + cards ---------- */
+
+.timeline {
+    position: relative;
+    margin: 16px 0 8px;
+    padding-left: 22px;
+    border-left: 2px solid var(--tertiary);
+}
+
+.experience-card {
+    position: relative;
+    background: var(--entry);
+    border: 1px solid var(--tertiary);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    margin-bottom: 16px;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.experience-card:hover {
+    border-color: var(--accent);
+    transform: translateX(2px);
+}
+
+.timeline .experience-card::before {
+    content: "";
+    position: absolute;
+    left: -30px;
+    top: 20px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--theme);
+    border: 2px solid var(--accent);
+}
+
+.post-content .experience-card h3 {
+    margin: 0;
+    font-size: 20px;
+    line-height: 1.3;
+}
+
+.xp-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 2px 12px;
+    cursor: pointer;
+}
+
+.xp-date {
+    color: var(--secondary);
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.post-content .xp-role {
+    margin: 2px 0 0;
+    color: var(--secondary);
+    font-size: 15px;
+}
+
+.xp-role b {
+    color: var(--primary);
+}
+
+.post-content .xp-role a {
+    color: var(--secondary);
+    font-size: 14px;
+}
+
+.xp-metrics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 12px 0 10px;
+}
+
+.xp-metric {
+    flex: 1 1 150px;
+    padding: 8px 12px;
+    border-radius: var(--radius);
+    background: var(--accent-soft);
+    line-height: 1.35;
+}
+
+.xp-metric b {
+    display: block;
+    font-size: 22px;
+    color: var(--accent);
+}
+
+.xp-metric span {
+    font-size: 13px;
+    color: var(--content);
+}
+
+.post-content .featured-link {
+    display: inline-block;
+    margin: 4px 0 8px;
+    padding: 4px 14px;
+    border: 1px solid var(--accent);
+    border-radius: 999px;
+    color: var(--accent);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: none;
+}
+
+.post-content .featured-link:hover {
+    background: var(--accent);
+    color: var(--theme);
+}
+
+.experience-card details {
+    margin-top: 6px;
+}
+
+.experience-card summary {
+    cursor: pointer;
+    color: var(--secondary);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.experience-card details[open] summary {
+    margin-bottom: 8px;
+}
+
+.post-content .experience-card p {
+    margin: 6px 0;
+}
+
+.post-content .experience-card ul {
+    margin: 6px 0 10px;
+}
+
+.post-content .experience-card li {
+    margin-top: 4px;
+    font-size: 16px;
+}
+
+.experience-card video,
+.experience-card details img {
+    max-width: 100%;
+    margin-top: 8px;
+    border-radius: var(--radius);
+}
+
+/* Legacy icon link in the corner of a card (Research page) */
+.external-link {
+    position: absolute;
+    top: 10px;
+    right: 16px;
+    width: 30px;
+    height: 30px;
+}
+
+.awards-list li {
+    margin-top: 8px;
+}
+
+/* ---------- Home page ---------- */
+
+.profile .profile_inner h1 {
+    line-height: 1.2;
+}
+
+.profile .tagline {
+    max-width: 560px;
+    color: var(--secondary);
+    font-size: 17px;
+    line-height: 1.5;
+}
+
+.profile .tagline b {
+    color: var(--primary);
+}
+
+.highlights {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    max-width: 760px;
+    margin: 10px 0 4px;
+}
+
+.home-highlight {
+    flex: 1 1 200px;
+    max-width: 240px;
+    padding: 12px 14px;
+    border: 1px solid var(--tertiary);
+    border-radius: var(--radius);
+    background: var(--entry);
+    text-align: left;
+    line-height: 1.4;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+a.home-highlight:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+}
+
+.home-highlight b {
+    display: block;
+    font-size: 22px;
+    color: var(--accent);
+}
+
+.home-highlight span {
+    font-size: 14px;
+    color: var(--content);
+}
+
+.profile .buttons {
+    max-width: 520px;
+}
+
+/* ---------- Resume page ---------- */
+
+.resume-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 0 0 20px;
+}
+
+.post-content .resume-actions a {
+    padding: 6px 16px;
+    border: 1px solid var(--tertiary);
+    border-radius: var(--radius);
+    color: var(--primary);
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: none;
+}
+
+.post-content .resume-actions a.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--theme);
+}
+
+.post-content .resume-actions a:hover {
+    border-color: var(--accent);
+}
+
+.resume h2 {
+    margin: 26px 0 10px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid var(--tertiary);
+    font-size: 18px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.resume .entry {
+    margin-bottom: 18px;
+}
+
+.resume .row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 12px;
+}
+
+.resume .org {
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.resume .sub {
+    font-style: italic;
+}
+
+.resume .right {
+    color: var(--secondary);
+    font-size: 15px;
+}
+
+.post-content .resume p {
+    margin: 4px 0;
+}
+
+.post-content .resume ul {
+    margin: 4px 0 8px;
+}
+
+.post-content .resume li {
+    margin-top: 3px;
+    font-size: 16px;
+}
+
+.resume .proj {
+    margin-top: 8px;
+}
+
+@media print {
+    .header, .footer, .resume-actions, .top-link { display: none; }
+}
