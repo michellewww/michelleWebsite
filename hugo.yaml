@@ -184,12 +184,14 @@ params:
         - name: email
           url: "mailto:wangjmmichelle@gmail.com"
 
+    # Tab icons live in static/ (the avatar's face on a solid circle, so it
+    # stays visible on dark browser tabs).
     assets:
-        favicon: "my-selfie.png"
-        favicon16x16: "my-selfie.png"
-        favicon32x32: "my-selfie.png"
-        apple_touch_icon: "my-selfie.png"
-        safari_pinned_tab: "my-selfie.png"
+        favicon: "favicon.ico"
+        favicon16x16: "favicon-16x16.png"
+        favicon32x32: "favicon-32x32.png"
+        apple_touch_icon: "apple-touch-icon.png"
+        safari_pinned_tab: "favicon-32x32.png"
 
     label:
         text: "Michelle Wang"
