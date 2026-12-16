@@ -6,7 +6,7 @@ hideMeta: true
 
 I'm Michelle, a software engineer at [Ruvos](https://www.ruvos.com/). I build a production genomics platform used by Florida's public health laboratories, and an AI assistant that lets scientists set up and compare disease simulations in plain language on a platform built with the WHO and Johns Hopkins.
 
-I graduated from Johns Hopkins University in 2025 with a combined M.S. + B.S. in Computer Science and a B.S. in Cognitive Science. Most of my work sits in backend systems, cloud infrastructure and LLM tooling such as MCP and RAG. Along the way I co-authored a post on the [AWS Physical AI Blog](https://aws.amazon.com/blogs/physical-ai/modeling-infectious-disease-propagation-in-airports-using-spatial-simulations-on-aws/) about simulating how disease spreads through airports.
+I graduated from Johns Hopkins University in 2025 with a combined M.S. + B.S. in Computer Science and a B.S. in Cognitive Science. I work across the stack: React and TypeScript front ends, backend services, cloud infrastructure and LLM tooling such as MCP and RAG. Along the way I co-authored a post on the [AWS Physical AI Blog](https://aws.amazon.com/blogs/physical-ai/modeling-infectious-disease-propagation-in-airports-using-spatial-simulations-on-aws/) about simulating how disease spreads through airports.
 
 See my [experience](../projects/) for the details, or grab my [resume](../resume/). The fastest way to reach me is [wangjmmichelle@gmail.com](mailto:wangjmmichelle@gmail.com).
 
@@ -49,6 +49,17 @@ The tools I use most.
   <span>AWS Bedrock</span>
   <span>Sentence-BERT</span>
   <span>Vector search (pgvector)</span>
+</p>
+</div>
+<div class="skill-group">
+<strong>Frontend and mobile</strong>
+<p class="skills">
+  <span>React</span>
+  <span>React Router 7</span>
+  <span>React Native</span>
+  <span>Vue</span>
+  <span>Angular</span>
+  <span>HTML/CSS</span>
 </p>
 </div>
 <div class="skill-group">

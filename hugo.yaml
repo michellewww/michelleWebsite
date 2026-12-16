@@ -38,7 +38,7 @@ languages:
             profileMode:
                 enabled: true
                 title: Michelle (Jingman) Wang
-                subtitle: "<b>Backend and AI engineer</b> building LLM tooling (MCP, agents, RAG) and cloud services on AWS."
+                subtitle: "<b>Software Engineer</b> building full-stack web platforms and LLM tooling (MCP, agents, RAG) on AWS."
                 imageUrl: "my-selfie.png"
                 imageTitle: Michelle Wang
                 imageWidth: 120
@@ -63,7 +63,7 @@ languages:
                     - label: Education
                       value: "M.S. + B.S. Computer Science, Johns Hopkins (2025), GPA 3.92"
                     - label: Focus
-                      value: "Backend services, AWS, LLM tooling (MCP, RAG)"
+                      value: "Full-stack web (TypeScript, React, PostgreSQL), AWS, LLM tooling"
                 # Selected work: one headline result each, then what I built.
                 work:
                     - metric: "80%"
@@ -79,8 +79,8 @@ languages:
                       metricText: "lab staff use it in production"
                       title: "Genomics platform for public health labs"
                       where: "Ruvos · BioDB"
-                      text: "Backend services for the sample-tracking platform used by Florida's public health laboratories: data lineage across samples, soft deletion with undo, and security scanning in CI."
-                      stack: ["TypeScript", "Deno", "PostgreSQL", "AWS Lambda", "Terraform"]
+                      text: "Full-stack features for the sample-tracking platform used by Florida's public health laboratories: data lineage across samples, soft deletion with undo, and security scanning in CI."
+                      stack: ["TypeScript", "React", "Deno", "PostgreSQL", "AWS Lambda"]
                       links:
                           - name: Details
                             url: "projects/#ruvos"
@@ -149,7 +149,7 @@ outputs:
 params:
     env: production # to enable google analytics, opengraph, twitter-cards and schema.
     title: Michelle (Jingman) Wang
-    description: "Michelle (Jingman) Wang: backend and AI engineer building LLM tooling (MCP, agents, RAG) and cloud services on AWS. Software engineer at Ruvos; M.S. + B.S. in Computer Science from Johns Hopkins."
+    description: "Michelle (Jingman) Wang: software engineer at Ruvos building full-stack web platforms and LLM tooling (MCP, agents, RAG) on AWS. M.S. + B.S. in Computer Science from Johns Hopkins."
     # Link-preview image (LinkedIn, Slack, iMessage). Lives in static/.
     images: ["og-card.png"]
     # author: Michelle
