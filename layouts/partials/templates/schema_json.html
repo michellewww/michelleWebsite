@@ -1,0 +1,28 @@
+{{- /*
+  Replaces PaperMod's schema_json.html. This site is a portfolio, not a blog, so the
+  home page describes a Person and the other pages emit no structured data. (The theme
+  version labels the home page an Organization and, at the pinned theme commit, writes
+  invalid JSON once params.images is set, which breaks `hugo --minify`.)
+*/ -}}
+{{- if .IsHome }}
+{{- $sameAs := slice }}
+{{- range site.Params.socialIcons }}
+  {{- if not (hasPrefix .url "mailto:") }}{{ $sameAs = $sameAs | append .url }}{{ end }}
+{{- end }}
+{{- $person := dict
+  "@context" "https://schema.org"
+  "@type" "Person"
+  "name" site.Title
+  "alternateName" "Jingman Wang"
+  "url" site.Home.Permalink
+  "description" site.Params.description
+  "jobTitle" "Software Engineer"
+  "worksFor" (dict "@type" "Organization" "name" "Ruvos" "url" "https://www.ruvos.com/")
+  "alumniOf" (dict "@type" "CollegeOrUniversity" "name" "Johns Hopkins University")
+  "sameAs" $sameAs
+}}
+{{- with index (site.Params.images | default slice) 0 }}
+  {{- $person = merge $person (dict "image" (absURL .)) }}
+{{- end }}
+<script type="application/ld+json">{{ $person | jsonify | safeJS }}</script>
+{{- end }}

@@ -1,77 +1,108 @@
-{{- /* Copy of PaperMod's index_profile.html with a highlights row added. */ -}}
-<div class="profile">
+{{- /*
+  Home page. Replaces PaperMod's index_profile.html with a one-page summary:
+  headline and contact buttons, at-a-glance facts, selected work, a short timeline.
+  All text comes from languages.en.params.profileMode in hugo.yaml.
+*/ -}}
+{{- define "home-link-attrs" -}}
+  href="{{ trim .url " " }}"{{ if findRE "^https?://" .url }} target="_blank" rel="noopener"{{ end }}
+{{- end -}}
+<div class="profile home">
     {{- with site.Params.profileMode }}
     <div class="profile_inner">
-        {{- if .imageUrl -}}
-        {{- $img := "" }}
-        {{- if not (urls.Parse .imageUrl).IsAbs }}
-            {{- $img = resources.Get .imageUrl }}
-        {{- end }}
-        {{- if $img }}
-            {{- $processableFormats := (slice "jpg" "jpeg" "png" "tif" "bmp" "gif") -}}
-            {{- if hugo.IsExtended -}}
-                {{- $processableFormats = $processableFormats | append "webp" -}}
-            {{- end -}}
-            {{- $prod := (hugo.IsProduction | or (eq site.Params.env "production")) }}
-            {{- if and (in $processableFormats $img.MediaType.SubType) (eq $prod true)}}
-                {{- if (not (and (not .imageHeight) (not .imageWidth))) }}
-                    {{- $img = $img.Resize (printf "%dx%d" .imageWidth .imageHeight) }}
-                {{- else if .imageHeight }}
-                    {{- $img = $img.Resize (printf "x%d" .imageHeight) }}
-                {{ else if .imageWidth }}
-                    {{- $img = $img.Resize (printf "%dx" .imageWidth) }}
-                {{ else }}
-                    {{- $img = $img.Resize "150x150" }}
-                {{- end }}
+        <section class="home-hero">
+            {{- if .imageUrl -}}
+            {{- $img := "" }}
+            {{- if not (urls.Parse .imageUrl).IsAbs }}
+                {{- $img = resources.Get .imageUrl }}
             {{- end }}
-            <img draggable="false" src="{{ $img.Permalink }}" alt="{{ .imageTitle | default "profile image" }}" title="{{ .imageTitle }}"
-                height="{{ .imageHeight | default 150 }}" width="{{ .imageWidth | default 150 }}" />
-        {{- else }}
-        <img draggable="false" src="{{ .imageUrl | absURL }}" alt="{{ .imageTitle | default "profile image" }}" title="{{ .imageTitle }}"
-            height="{{ .imageHeight | default 150 }}" width="{{ .imageWidth | default 150 }}" />
-        {{- end }}
-        {{- end }}
-        <h1>{{ .title | default site.Title | markdownify }}</h1>
-        <span class="tagline">{{ .subtitle | markdownify }}</span>
-        {{- partial "social_icons.html" -}}
-
-        {{- /* Custom: headline results under the tagline (profileMode.highlights in hugo.yaml) */ -}}
-        {{- with .highlights }}
-        <div class="highlights">
-            {{- range . }}
-            {{- if .url }}
-            <a class="home-highlight" href="{{ trim .url " " }}" {{- if (findRE "://" .url) }} target="_blank" rel="noopener" {{- end }}>
-                <b>{{ .value }}</b>
-                <span>{{ .text }}</span>
-            </a>
+            {{- $w := .imageWidth | default 120 }}
+            {{- $h := .imageHeight | default 120 }}
+            {{- if $img }}
+                {{- /* 2x the display size so the avatar stays sharp on high-density screens */ -}}
+                {{- $img = $img.Resize (printf "%dx%d" (mul $w 2) (mul $h 2)) }}
+                <img draggable="false" src="{{ $img.Permalink }}" alt="{{ .imageTitle | default "profile image" }}" height="{{ $h }}" width="{{ $w }}" />
             {{- else }}
-            <div class="home-highlight">
-                <b>{{ .value }}</b>
-                <span>{{ .text }}</span>
+                <img draggable="false" src="{{ .imageUrl | absURL }}" alt="{{ .imageTitle | default "profile image" }}" height="{{ $h }}" width="{{ $w }}" />
+            {{- end }}
+            {{- end }}
+            <h1>{{ .title | default site.Title | markdownify }}</h1>
+            <p class="tagline">{{ .subtitle | markdownify }}</p>
+            {{- with .cta }}
+            <div class="home-cta">
+                {{- range . }}
+                <a class="home-btn{{ if .primary }} primary{{ end }}" {{ template "home-link-attrs" . }}>{{ .name }}</a>
+                {{- end }}
             </div>
             {{- end }}
-            {{- end }}
-        </div>
+        </section>
+
+        {{- with .facts }}
+        <section class="home-section" aria-label="At a glance">
+            <dl class="home-facts">
+                {{- range . }}
+                <div>
+                    <dt>{{ .label }}</dt>
+                    <dd>{{ .value | markdownify }}</dd>
+                </div>
+                {{- end }}
+            </dl>
+        </section>
         {{- end }}
 
-        {{- with .buttons }}
-        <div class="buttons">
-            {{- range . }}
-            <a class="button" href="{{ trim .url " " }}" rel="noopener" title="{{ .name }}">
-                <span class="button-inner">
-                    {{ .name }}
-                    {{- if (findRE "://" .url) }}&nbsp;
-                    <svg fill="none" shape-rendering="geometricPrecision" stroke="currentColor" stroke-linecap="round"
-                        stroke-linejoin="round" stroke-width="2.5" viewBox="0 0 24 24" height="14" width="14">
-                        <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"></path>
-                        <path d="M15 3h6v6"></path>
-                        <path d="M10 14L21 3"></path>
-                    </svg>
+        {{- with .work }}
+        <section class="home-section">
+            <h2>Selected work</h2>
+            <div class="home-work">
+                {{- range . }}
+                <article class="work-card">
+                    <p class="work-metric"><b>{{ .metric }}</b> <span>{{ .metricText }}</span></p>
+                    <h3>{{ .title }}</h3>
+                    <p class="work-where">{{ .where }}</p>
+                    <p class="work-text">{{ .text | markdownify }}</p>
+                    {{- with .stack }}
+                    <p class="skills">{{ range . }}<span>{{ . }}</span>{{ end }}</p>
                     {{- end }}
-                </span>
-            </a>
-            {{- end }}
-        </div>
+                    {{- with .links }}
+                    <p class="work-links">
+                        {{- range . }}
+                        <a {{ template "home-link-attrs" . }}>{{ .name }}{{ if findRE "^https?://" .url }} &nearr;{{ else }} &rarr;{{ end }}</a>
+                        {{- end }}
+                    </p>
+                    {{- end }}
+                </article>
+                {{- end }}
+            </div>
+        </section>
+        {{- end }}
+
+        {{- with .timeline }}
+        <section class="home-section">
+            <h2>Experience</h2>
+            <ul class="home-timeline">
+                {{- range . }}
+                <li><span><b>{{ .role }}</b>, {{ .org }}</span><span class="tl-date">{{ .date }}</span></li>
+                {{- end }}
+            </ul>
+            <p class="home-more"><a href="projects">Full experience, projects and awards &rarr;</a></p>
+        </section>
+        {{- end }}
+
+        {{- with .education }}
+        <section class="home-section">
+            <h2>Education</h2>
+            <ul class="home-timeline">
+                {{- range . }}
+                <li><span><b>{{ .org }}</b>, {{ .role }}</span><span class="tl-date">{{ .date }}</span></li>
+                {{- end }}
+            </ul>
+        </section>
+        {{- end }}
+
+        {{- with .contactEmail }}
+        <section class="home-section home-contact">
+            <h2>Get in touch</h2>
+            <p>The fastest way to reach me is <a href="mailto:{{ . }}">{{ . }}</a>. My <a href="resume">resume</a> is one click away.</p>
+        </section>
         {{- end }}
     </div>
     {{- end}}

@@ -33,34 +33,95 @@ languages:
         languageName: "English 🇺🇸"
         contentDir: content/English
         weight: 1
-        profileMode:
-            enabled: true
-            title: Michelle (Jingman) Wang
-            subtitle: "<b>Software Engineer at Ruvos</b>, building public-health genomics software and AI assistants for disease simulation. M.S. + B.S. in Computer Science, Johns Hopkins."
-            highlights:
-                - value: "AWS Blog"
-                  text: "Co-author of a featured post on simulating disease spread in airports"
-                  url: "https://aws.amazon.com/blogs/physical-ai/modeling-infectious-disease-propagation-in-airports-using-spatial-simulations-on-aws/"
-                - value: "80%"
-                  text: "faster simulation setup, with MCP tools I built for an AI assistant"
-                  url: "projects/#ruvos"
-                - value: "3.92 GPA"
-                  text: "Combined M.S. + B.S. in Computer Science at Johns Hopkins"
-                  url: "resume"
-            # imageUrl: "Avatar.png"
-            imageUrl: "my-selfie.png"
-            imageTitle: Selfie
-            imageWidth: 150
-            imageHeight: 150
-            buttons:
-                - name: About
-                  url: about
-                - name: Experience
-                  url: projects
-                - name: Resume
-                  url: resume
-                - name: Have some fun!!!
-                  url: fun
+        params:
+            # Home page content. Rendered by layouts/partials/index_profile.html.
+            profileMode:
+                enabled: true
+                title: Michelle (Jingman) Wang
+                subtitle: "<b>Backend and AI engineer</b> building LLM tooling (MCP, agents, RAG) and cloud services on AWS."
+                imageUrl: "my-selfie.png"
+                imageTitle: Michelle Wang
+                imageWidth: 120
+                imageHeight: 120
+                # Buttons under the headline. The first one is highlighted.
+                cta:
+                    - name: View resume
+                      url: resume
+                      primary: true
+                    - name: Email me
+                      url: "mailto:wangjmmichelle@gmail.com"
+                    - name: LinkedIn
+                      url: "https://www.linkedin.com/in/jingmanwang367/"
+                    - name: GitHub
+                      url: "https://github.com/michellewww"
+                # The 10-second summary for a recruiter.
+                facts:
+                    - label: Now
+                      value: "Software Engineer at Ruvos"
+                    - label: Experience
+                      value: "Full-time since July 2025, after 3 internships"
+                    - label: Education
+                      value: "M.S. + B.S. Computer Science, Johns Hopkins (2025), GPA 3.92"
+                    - label: Focus
+                      value: "Backend services, AWS, LLM tooling (MCP, RAG)"
+                # Selected work: one headline result each, then what I built.
+                work:
+                    - metric: "80%"
+                      metricText: "faster simulation setup"
+                      title: "AI assistant for disease simulation"
+                      where: "Ruvos · WHO disease simulation platform"
+                      text: "Built MCP tools that turn plain-language requests into simulation parameters, and an assistant that runs and compares simulations with every figure grounded in simulation output."
+                      stack: ["MCP", "AWS Bedrock", "Python", "GraphQL"]
+                      links:
+                          - name: Details
+                            url: "projects/#ruvos"
+                    - metric: "70+"
+                      metricText: "lab staff use it in production"
+                      title: "Genomics platform for public health labs"
+                      where: "Ruvos · BioDB"
+                      text: "Backend services for the sample-tracking platform used by Florida's public health laboratories: data lineage across samples, soft deletion with undo, and security scanning in CI."
+                      stack: ["TypeScript", "Deno", "PostgreSQL", "AWS Lambda", "Terraform"]
+                      links:
+                          - name: Details
+                            url: "projects/#ruvos"
+                    - metric: "70%"
+                      metricText: "faster queries over 200M+ rows"
+                      title: "Market-data query performance"
+                      where: "Hull Street Energy"
+                      text: "Sped up multi-join market-data queries with PostgreSQL partitioning and composite/partial indexes, and cut database query volume by 30% with a Redis cache."
+                      stack: ["PostgreSQL", "Redis", "Python"]
+                      links:
+                          - name: Details
+                            url: "projects/#hull-street-energy"
+                    - metric: "AWS Blog"
+                      metricText: "co-author of a featured post"
+                      title: "Airport disease-spread simulation"
+                      where: "Johns Hopkins with AWS"
+                      text: "3D simulation of crowd movement and infection spread inside an airport, run on EC2 GPU instances, to pinpoint transmission hotspots."
+                      stack: ["Unreal Engine 5", "Python", "AWS EC2"]
+                      links:
+                          - name: Read the AWS post
+                            url: "https://aws.amazon.com/blogs/physical-ai/modeling-infectious-disease-propagation-in-airports-using-spatial-simulations-on-aws/"
+                          - name: Details
+                            url: "projects/#delineo"
+                timeline:
+                    - role: Software Engineer
+                      org: Ruvos
+                      date: "Jul 2025 - Present"
+                    - role: Software Developer Intern
+                      org: K&M Advisors
+                      date: "Jun - Jul 2025"
+                    - role: Software Engineer Intern
+                      org: Ruvos
+                      date: "Jan - May 2025"
+                    - role: Software Developer Intern
+                      org: Hull Street Energy
+                      date: "May - Aug 2024"
+                education:
+                    - role: "M.S. + B.S. Computer Science, B.S. Cognitive Science"
+                      org: Johns Hopkins University
+                      date: "2025 · GPA 3.92"
+                contactEmail: "wangjmmichelle@gmail.com"
 
         menu:
             main:
@@ -72,14 +133,10 @@ languages:
                   name: Experience
                   url: projects
                   weight: 2
-                - identifier: Research
-                  name: Research
-                  url: research
-                  weight: 3
                 - identifier: Resume
                   name: Resume
                   url: resume
-                  weight: 4
+                  weight: 3
 
 
 
@@ -92,7 +149,9 @@ outputs:
 params:
     env: production # to enable google analytics, opengraph, twitter-cards and schema.
     title: Michelle (Jingman) Wang
-    description: "Michelle (Jingman) Wang: software engineer at Ruvos working on backend systems, cloud infrastructure and LLM tooling. M.S. + B.S. in Computer Science from Johns Hopkins."
+    description: "Michelle (Jingman) Wang: backend and AI engineer building LLM tooling (MCP, agents, RAG) and cloud services on AWS. Software engineer at Ruvos; M.S. + B.S. in Computer Science from Johns Hopkins."
+    # Link-preview image (LinkedIn, Slack, iMessage). Lives in static/.
+    images: ["og-card.png"]
     # author: Michelle
 
     defaultTheme: dark # defaultTheme: light or dark
@@ -122,6 +181,8 @@ params:
           url: "https://github.com/michellewww"
         - name: linkedin
           url: "https://www.linkedin.com/in/jingmanwang367/"
+        - name: email
+          url: "mailto:wangjmmichelle@gmail.com"
 
     assets:
         favicon: "my-selfie.png"

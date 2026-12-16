@@ -1,5 +1,7 @@
 ---
 title: "Experience"
+aliases:
+  - /en/research/
 description: "Work, research, projects, teaching and awards."
 hideMeta: true
 ---
@@ -54,7 +56,7 @@ document.addEventListener("DOMContentLoaded", function() {
     <span>MCP</span>
     <span>AWS Bedrock</span>
   </p>
-  <details>
+  <details open>
     <summary>Details</summary>
     <p><strong>BioDB:</strong> production genomics laboratory and sequencing platform used by 70+ staff at Florida's public health laboratories.</p>
     <ul>
@@ -279,74 +281,6 @@ document.addEventListener("DOMContentLoaded", function() {
     </ul>
   </details>
 </div>
-<div class="experience-card" id="nlp-tagging">
-  <div class="xp-head">
-    <h3>NLP Tagging Project</h3>
-    <span class="xp-date">Oct 2023 - Nov 2023</span>
-  </div>
-  <p class="xp-role"><b>Sequence tagging</b> · <a href="https://github.com/michellewww/NLP-HW6-Tagging" target="_blank" rel="noopener">GitHub</a></p>
-  <div class="xp-metrics">
-    <div class="xp-metric"><b>95%+</b><span>tag-prediction accuracy with HMM and CRF taggers</span></div>
-  </div>
-  <p class="skills">
-    <span>NLP</span>
-    <span>HMM</span>
-    <span>CRF</span>
-    <span>Python</span>
-  </p>
-  <details>
-    <summary>Details</summary>
-    <p>Built HMM and CRF sequence taggers with biRNN context features, reaching over 95% tag-prediction accuracy.</p>
-  </details>
-</div>
-<div class="experience-card" id="swarm">
-  <div class="xp-head">
-    <h3>Swarm Intelligence Simulation with Robotarium</h3>
-    <span class="xp-date">Feb 2024</span>
-  </div>
-  <p class="skills">
-    <span>MATLAB</span>
-    <span>Robotarium</span>
-  </p>
-  <details>
-    <summary>Details and demo video</summary>
-    <p>The Swarm Intelligence Simulation Project focuses on the simulation of complex swarm behaviors among robots, leveraging MATLAB and the Robotarium toolkit. It explores the intricate dynamics of repulsion, orientation, and attraction within artificial swarm intelligence systems.</p>
-    <video controls width="300">
-      <source src="robotarium.mov" type="video/mp4">
-    </video>
-  </details>
-</div>
-<div class="experience-card" id="chat-room">
-  <div class="xp-head">
-    <h3>Chat Room</h3>
-    <span class="xp-date">Apr 2023</span>
-  </div>
-  <p class="skills">
-    <span>C++</span>
-  </p>
-  <details>
-    <summary>Details and screenshot</summary>
-    <p>The chat client program delivers real-time, synchronous communication through TCP/IP protocol, ensuring robust and efficient message exchanges. Advanced synchronization techniques, including mutexes, guard objects, and semaphores, are employed to maintain harmony between multiple threads.</p>
-    <img src="chatroom.png" alt="chatroom demonstration">
-  </details>
-</div>
-<div class="experience-card" id="where2eat">
-  <div class="xp-head">
-    <h3>Where2Eat</h3>
-    <span class="xp-date">Feb 2023 - May 2023</span>
-  </div>
-  <p class="skills">
-    <span>Java</span>
-    <span>Android Studio</span>
-  </p>
-  <details>
-    <summary>Details</summary>
-    <ul>
-      <li>Streamlines group meal planning by recommending dining spots based on collective preferences, eliminating repetitive communication.</li>
-      <li>Utilizes advanced analysis of individual preferences within any group (friends, colleagues) to ensure an optimal dining experience for all.</li>
-    </ul>
-  </details>
-</div>
 </div>
 
 ## <span id="teaching">Teaching</span>
@@ -412,3 +346,5 @@ document.addEventListener("DOMContentLoaded", function() {
   <li><strong>FastForward U Summer Incubator grant ($4,500)</strong>, Johns Hopkins University, for GooseCart, my startup: a neighborhood marketplace for local deals.</li>
   <li><strong>Presentation slot at the 2022 ASCEND conference</strong> for my proposal with Nathaniel Gordon, "Spacecraft Diagnostic Generation from Remote Sensing for OSAM Mission".</li>
 </ul>
+
+<p class="archive-link"><a href="../archive/">Earlier coursework and research (2022 to 2024) &rarr;</a></p>

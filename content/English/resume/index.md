@@ -7,7 +7,9 @@ hideMeta: true
 <div class="resume-actions">
   <a class="primary" href="JingmanWang_resume.pdf" download>Download PDF</a>
   <a href="JingmanWang_resume.pdf" target="_blank" rel="noopener">Open PDF in a new tab</a>
+  <a href="mailto:wangjmmichelle@gmail.com">Email</a>
   <a href="https://www.linkedin.com/in/jingmanwang367/" target="_blank" rel="noopener">LinkedIn</a>
+  <a href="https://github.com/michellewww" target="_blank" rel="noopener">GitHub</a>
 </div>
 
 <div class="resume">
